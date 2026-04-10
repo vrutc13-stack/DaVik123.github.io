@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRINT SHOP — Футболки & Таблички</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --pink: #ff2d78;
+            --cyan: #00e5ff;
+            --yellow: #ffe600;
+            --green: #39ff14;
+            --purple: #bf00ff;
+            --orange: #ff6b00;
+            --dark: #0a0a0f;
+            --card: #14141f;
+        }
+        body {
+            background: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* === ФОНОВАЯ АНИМАЦИЯ === */
+        .bg-anim {
+            position: fixed; top:0; left:0;
+            width:100%; height:100%;
+            z-index:0; pointer-events:none; overflow:hidden;
+        }
+        .blob {
+            position:absolute; border-radius:50%;
+            filter:blur(80px); opacity:0.3;
+            animation: floatB 20s ease-in-out infinite;
+        }
+        .blob:nth-child(1){width:400px;height:400px;background:var(--pink);top:-100px;left:-100px}
+        .blob:nth-child(2){width:350px;height:350px;background:var(--cyan);top:50%;right:-80px;animation-delay:-5s}
+        .blob:nth-child(3){width:300px;height:300px;background:var(--purple);bottom:-50px;left:30%;animation-delay:-10s}
+        .blob:nth-child(4){width:250px;height:250px;background:var(--yellow);top:30%;left:50%;animation-delay:-15s}
+        @keyframes floatB {
+            0%,100%{transform:translate(0,0) scale(1)}
+            25%{transform:translate(100px,-50px) scale(1.1)}
+            50%{transform:translate(-50px,100px) scale(0.9)}
+            75%{transform:translate(80px,50px) scale(1.05)}
+        }
+
+        /* === НАВИГАЦИЯ === */
+        nav {
+            position:fixed; top:0; width:100%; z-index:1000;
+            background:rgba(10,10,15,0.85);
+            backdrop-filter:blur(20px);
+            border-bottom:1px solid rgba(255,255,255,0.05);
+            transition:0.3s;
+        }
+        nav.scrolled {
+            background:rgba(10,10,15,0.95);
+            box-shadow:0 5px 30px rgba(0,0,0,0.5);
+        }
+        .nav-inner {
+            max-width:1400px; margin:0 auto;
+            padding:15px 30px;
+            display:flex; justify-content:space-between; align-items:center;
+        }
+        .logo {
+            font-family:'Bebas Neue',sans-serif;
+            font-size:2rem; letter-spacing:3px;
+            background:linear-gradient(135deg,var(--pink),var(--cyan),var(--yellow));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+        .nav-links {
+            display:flex; list-style:none; gap:30px;
+        }
+        .nav-links a {
+            color:rgba(255,255,255,0.7); text-decoration:none;
+            font-weight:600; font-size:0.85rem;
+            text-transform:uppercase; letter-spacing:2px;
+            transition:0.3s; position:relative;
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:-5px; left:0;
+            width:0; height:2px;
+            background:linear-gradient(90deg,var(--pink),var(--cyan));
+            transition:width 0.3s;
+        }
+        .nav-links a:hover{color:#fff}
+        .nav-links a:hover::after{width:100%}
+
+        /* === HERO === */
+        .hero {
+            position:relative; z-index:1;
+            min-height:100vh; display:flex;
+            align-items:center; justify-content:center;
+            text-align:center; padding:120px 20px 80px;
+        }
+        .hero-badge {
+            display:inline-block; padding:8px 24px;
+            border:1px solid var(--cyan); border-radius:50px;
+            font-size:0.75rem; text-transform:uppercase;
+            letter-spacing:4px; color:var(--cyan);
+            margin-bottom:30px;
+            animation:pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,100%{box-shadow:0 0 5px rgba(0,229,255,0.2)}
+            50%{box-shadow:0 0 20px rgba(0,229,255,0.4)}
+        }
+        .hero h1 {
+            font-family:'Bebas Neue',sans-serif;
+            font-size:clamp(3rem,10vw,7rem);
+            line-height:0.95; margin-bottom:20px; letter-spacing:5px;
+        }
+        .line1 {
+            display:block;
+            background:linear-gradient(135deg,#fff,rgba(255,255,255,0.8));
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+        }
+        .line2 {
+            display:block;
+            background:linear-gradient(135deg,var(--pink),var(--orange),var(--yellow));
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+        }
+        .line3 {
+            display:block; font-size:0.5em;
+            background:linear-gradient(135deg,var(--cyan),var(--green));
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            letter-spacing:8px;
+        }
+        .hero-desc {
+            font-size:1.1rem; color:rgba(255,255,255,0.6);
+            max-width:600px; margin:25px auto 40px;
+            line-height:1.7; font-weight:300;
+        }
+        .hero-buttons { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+        .btn {
+            padding:16px 40px; border-radius:50px;
+            font-family:'Montserrat',sans-serif;
+            font-weight:700; font-size:0.85rem;
+            text-transform:uppercase; letter-spacing:2px;
+            text-decoration:none; cursor:pointer;
+            transition:0.4s; border:none;
+            display:inline-flex; align-items:center; gap:10px;
+        }
+        .btn-primary {
+            background:linear-gradient(135deg,var(--pink),var(--orange));
+            color:#fff; box-shadow:0 5px 30px rgba(255,45,120,0.3);
+        }
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(255,45,120,0.5)}
+        .btn-outline {
+            background:transparent; color:#fff;
+            border:2px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+
+        /* === СЕКЦИИ === */
+        .section {
+            position:relative; z-index:1;
+            padding:100px 30px; max-width:1400px; margin:0 auto;
+        }
+        .section-header { text-align:center; margin-bottom:60px; }
+        .section-tag {
+            font-size:0.75rem; text-transform:uppercase;
+            letter-spacing:6px; color:var(--cyan);
+            margin-bottom:15px; font-weight:600;
+        }
+        .section-title {
+            font-family:'Bebas Neue',sans-serif;
+            font-size:clamp(2rem,5vw,3.5rem);
+            letter-spacing:3px; margin-bottom:15px;
+        }
+        .highlight {
+            background:linear-gradient(135deg,var(--pink),var(--yellow));
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+        }
+        .section-sub {
+            color:rgba(255,255,255,0.5); font-size:1rem;
+            font-weight:300; max-width:600px; margin:0 auto;
+        }
+
+        /* === ГАЛЕРЕЯ === */
+        .grid {
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:25px;
+        }
+        .card {
+            position:relative; border-radius:16px;
+            overflow:hidden; background:var(--card);
+            cursor:pointer;
+            transition:transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        .card::before {
+            content:''; position:absolute; inset:0;
+            border-radius:16px; padding:2px;
+            background:linear-gradient(135deg,transparent 40%,var(--pink),var(--cyan));
+            -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+            -webkit-mask-composite:xor; mask-composite:exclude;
+            opacity:0; transition:opacity 0.5s; z-index:5; pointer-events:none;
+        }
+        .card:hover::before{opacity:1}
+        .card:hover{transform:translateY(-10px) scale(1.02)}
+        .card.big{grid-column:span 2;grid-row:span 2}
+
+        .card-img { position:relative; overflow:hidden; aspect-ratio:1; }
+        .card.big .card-img{aspect-ratio:auto;height:100%}
+        .card-img img {
+            width:100%; height:100%; object-fit:cover;
+            transition:transform 0.7s ease;
+        }
+        .card:hover .card-img img{transform:scale(1.1)}
+
+        .badge {
+            position:absolute; top:15px; left:15px;
+            padding:6px 16px; border-radius:50px;
+            font-size:0.65rem; text-transform:uppercase;
+            letter-spacing:2px; font-weight:700; z-index:4;
+            backdrop-filter:blur(10px);
+        }
+        .b-tshirt{background:rgba(255,45,120,0.8);color:#fff}
+        .b-sign{background:rgba(0,229,255,0.8);color:#000}
+        .b-sweat{background:rgba(191,0,255,0.8);color:#fff}
+
+        .price {
+            position:absolute; top:15px; right:15px;
+            padding:8px 16px; border-radius:10px;
+            background:rgba(0,0,0,0.7); backdrop-filter:blur(10px);
+            font-weight:800; font-size:1.1rem; z-index:4;
+            color:var(--yellow);
+        }
+
+        .overlay {
+            position:absolute; inset:0;
+            background:linear-gradient(to top,rgba(10,10,15,0.98)0%,rgba(10,10,15,0.9)35%,rgba(10,10,15,0.5)65%,transparent 100%);
+            display:flex; flex-direction:column; justify-content:flex-end;
+            padding:25px; opacity:0; transition:opacity 0.5s; z-index:3;
+        }
+        .card:hover .overlay{opacity:1}
+
+        .f-icon {
+            width:40px; height:40px; border-radius:50%;
+            background:linear-gradient(135deg,var(--pink),var(--orange));
+            display:flex; align-items:center; justify-content:center;
+            margin-bottom:15px; font-size:18px;
+            transform:translateY(20px); opacity:0;
+            transition:all 0.4s ease 0.1s;
+        }
+        .card:hover .f-icon{transform:translateY(0);opacity:1}
+
+        .f-bar {
+            width:40px; height:3px; border-radius:2px;
+            background:linear-gradient(90deg,var(--pink),var(--cyan));
+            margin-bottom:12px;
+            transform:scaleX(0); transform-origin:left;
+            transition:transform 0.4s ease 0.15s;
+        }
+        .card:hover .f-bar{transform:scaleX(1)}
+
+        .f-title {
+            font-family:'Bebas Neue',sans-serif;
+            font-size:1.3rem; letter-spacing:2px;
+            margin-bottom:8px;
+            transform:translateY(20px); opacity:0;
+            transition:all 0.4s ease 0.2s;
+        }
+        .card:hover .f-title{transform:translateY(0);opacity:1}
+
+        .f-text {
+            font-size:0.85rem; line-height:1.6;
+            color:rgba(255,255,255,0.7); font-weight:300;
+            transform:translateY(20px); opacity:0;
+            transition:all 0.4s ease 0.3s;
+        }
+        .card:hover .f-text{transform:translateY(0);opacity:1}
+
+        .hint {
+            position:absolute; bottom:15px; right:15px;
+            width:40px; height:40px; border-radius:50%;
+            background:rgba(255,255,255,0.1); backdrop-filter:blur(10px);
+            display:flex; align-items:center; justify-content:center;
+            z-index:4; transition:0.4s;
+            animation:hintP 2s ease-in-out infinite;
+        }
+        .hint svg{width:20px;height:20px;fill:rgba(255,255,255,0.6)}
+        .card:hover .hint{opacity:0;transform:scale(0)}
+        @keyframes hintP{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.1)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+
+        /* === ПРЕИМУЩЕСТВА === */
+        .features {
+            display:grid; grid-template-columns:repeat(4,1fr);
+            gap:25px; margin-top:60px;
+        }
+        .feat {
+            background:var(--card); border-radius:16px;
+            padding:35px 25px; text-align:center;
+            border:1px solid rgba(255,255,255,0.05);
+            transition:0.4s;
+        }
+        .feat:hover{border-color:rgba(255,45,120,0.3);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+        .feat-icon {
+            width:60px; height:60px; border-radius:16px;
+            margin:0 auto 20px; display:flex;
+            align-items:center; justify-content:center;
+            font-size:28px;
+        }
+        .feat:nth-child(1) .feat-icon{background:linear-gradient(135deg,rgba(255,45,120,0.2),rgba(255,107,0,0.2))}
+        .feat:nth-child(2) .feat-icon{background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(57,255,20,0.2))}
+        .feat:nth-child(3) .feat-icon{background:linear-gradient(135deg,rgba(191,0,255,0.2),rgba(255,45,120,0.2))}
+        .feat:nth-child(4) .feat-icon{background:linear-gradient(135deg,rgba(255,230,0,0.2),rgba(255,107,0,0.2))}
+        .feat h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;margin-bottom:10px}
+        .feat p{font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.5;font-weight:300}
+
+        /* === CTA === */
+        .cta {
+            position:relative; z-index:1; padding:80px 30px;
+        }
+        .cta-box {
+            max-width:900px; margin:0 auto;
+            background:linear-gradient(135deg,rgba(255,45,120,0.15),rgba(0,229,255,0.15));
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:24px; padding:60px 40px;
+            text-align:center; position:relative; overflow:hidden;
+        }
+        .cta-box h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:3px;margin-bottom:15px;position:relative}
+        .cta-box p{color:rgba(255,255,255,0.6);margin-bottom:30px;font-weight:300;position:relative}
+        .cta-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;position:relative}
+        .cta-link {
+            display:inline-flex; align-items:center; gap:10px;
+            padding:14px 28px; border-radius:50px;
+            text-decoration:none; font-weight:600; font-size:0.85rem;
+            transition:0.4s;
+        }
+        .cta-tg{background:linear-gradient(135deg,#0088cc,#00b4d8);color:#fff}
+        .cta-wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff}
+        .cta-ph{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+        .cta-link:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+
+        footer {
+            position:relative; z-index:1; text-align:center;
+            padding:40px 20px; border-top:1px solid rgba(255,255,255,0.05);
+        }
+        footer p{color:rgba(255,255,255,0.3);font-size:0.8rem;font-weight:300}
+
+        .fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.8s,transform 0.8s}
+        .visible{opacity:1;transform:translateY(0)}
+
+        @media(max-width:1024px){
+            .grid{grid-template-columns:repeat(2,1fr)}
+            .card.big{grid-column:span 2;grid-row:span 1}
+            .card.big .card-img{aspect-ratio:2/1}
+            .features{grid-template-columns:repeat(2,1fr)}
+        }
+        @media(max-width:768px){
+            .nav-links{display:none}
+            .grid{grid-template-columns:1fr;gap:20px}
+            .card.big{grid-column:span 1}
+            .card.big .card-img{aspect-ratio:3/4}
+            .card-img{aspect-ratio:4/5}
+            .features{grid-template-columns:1fr}
+            .section{padding:60px 15px}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-anim">
+    <div class="blob"></div><div class="blob"></div>
+    <div class="blob"></div><div class="blob"></div>
+</div>
+
+<nav id="navbar">
+    <div class="nav-inner">
+        <div class="logo">PRINT SHOP</div>
+        <ul class="nav-links">
+            <li><a href="#tshirts">Футболки</a></li>
+            <li><a href="#signs">Таблички</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <div class="hero-badge">✦ Уникальные принты ✦</div>
+        <h1>
+            <span class="line1">ФУТБОЛКИ</span>
+            <span class="line2">С ПРИНТАМИ</span>
+            <span class="line3">& Металлические таблички</span>
+        </h1>
+        <p class="hero-desc">Яркие авторские принты на футболках и стильные ретро-таблички для баров, барбершопов и вашего интерьера</p>
+        <div class="hero-buttons">
+            <a href="#tshirts" class="btn btn-primary">🔥 Каталог</a>
+            <a href="#contact" class="btn btn-outline">Контакты</a>
+        </div>
+    </div>
+</section>
+<!-- ========== ФУТБОЛКИ ========== -->
+<section class="section" id="tshirts">
+    <div class="section-header fade-up">
+        <div class="section-tag">Коллекция</div>
+        <h2 class="section-title">ФУТБОЛКИ <span class="highlight">& СВИТШОТЫ</span></h2>
+        <p class="section-sub">Наведите на изображение, чтобы узнать интересный факт</p>
+    </div>
+
+    <div class="grid">
+
+        <!-- 1 — Кот-геймер и Енот (БОЛЬШАЯ) -->
+        <div class="card big fade-up">
+            <div class="card-img">
+                <img src="img1.jpg" alt="Футболки с принтами кот-геймер и енот">
+            </div>
+            <span class="badge b-tshirt">Футболки</span>
+            <span class="price">от 990₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">💡</div>
+                <div class="f-bar"></div>
+                <div class="f-title">ЗНАЕТЕ ЛИ ВЫ?</div>
+                <p class="f-text">Первая печатная футболка появилась в 1950-х годах — это был мерч к фильму «Волшебник из страны Оз». С тех пор футболка с принтом стала главным способом самовыражения. Ежегодно в мире продаётся более 2 миллиардов футболок!</p>
+            </div>
+        </div>
+
+        <!-- 2 — Грут, Тигрёнок, Миньон -->
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="img2.jpg" alt="Футболки с персонажами — Грут, Тигрёнок, Миньон">
+            </div>
+            <span class="badge b-tshirt">Детские</span>
+            <span class="price">от 790₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">🎨</div>
+                <div class="f-bar"></div>
+                <div class="f-title">DTF-ПЕЧАТЬ</div>
+                <p class="f-text">Современная DTF-печать позволяет наносить фотореалистичные принты с миллионами цветов. Изображение не трескается, не выгорает и выдерживает более 60 стирок! Это в 3 раза долговечнее обычной термопечати.</p>
+            </div>
+        </div>
+
+        <!-- 3 — Четыре дизайна (скелет, губы, постер) -->
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="img3.jpg" alt="Четыре дизайна футболок">
+            </div>
+            <span class="badge b-tshirt">Взрослые</span>
+            <span class="price">от 990₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">🔥</div>
+                <div class="f-bar"></div>
+                <div class="f-title">СТИЛЬ — ЭТО МЕССЕДЖ</div>
+                <p class="f-text">Психологи доказали: люди в футболках с яркими принтами воспринимаются окружающими как более креативные и уверенные. Принт на футболке — идеальный способ показать свой характер!</p>
+            </div>
+        </div>
+
+        <!-- 4 — Розовые губы -->
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="img4.jpg" alt="Футболка с принтом розовые губы">
+            </div>
+            <span class="badge b-tshirt">Хит продаж</span>
+            <span class="price">990₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">💋</div>
+                <div class="f-bar"></div>
+                <div class="f-title">ПОП-АРТ НА ТЕБЕ</div>
+                <p class="f-text">Принт «губы» — один из самых популярных мотивов в мировой моде. Вдохновлённый работами Энди Уорхола, этот поп-арт символ стал иконой стиля. Белая футболка с ярким принтом сочетается буквально с чем угодно!</p>
+            </div>
+        </div>
+
+        <!-- 5 — DIESEL спина -->
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="img5.jpg" alt="Свитшот DIESEL — вид сзади">
+            </div>
+            <span class="badge b-sweat">Свитшот</span>
+            <span class="price">2 490₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">✨</div>
+                <div class="f-bar"></div>
+                <div class="f-title">3D-ВЫШИВКА</div>
+                <p class="f-text">Объёмные буквы создаются с помощью технологии 3D-пышной вышивки (puff embroidery). Под нитки подкладывается вспененный материал, который при нагреве поднимается, создавая потрясающий рельефный эффект!</p>
+            </div>
+        </div>
+
+        <!-- 6 — DIESEL перед с улиткой -->
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="img6.jpg" alt="Свитшот DIESEL с турбо-улиткой">
+            </div>
+            <span class="badge b-sweat">Свитшот</span>
+            <span class="price">2 490₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">🐌</div>
+                <div class="f-bar"></div>
+                <div class="f-title">КОМБО: ВЫШИВКА + ПЕЧАТЬ</div>
+                <p class="f-text">Сочетание объёмной 3D-вышивки с DTF-печатью — тренд 2024 года! Вышивка даёт премиальную текстуру, а печать — детализированный рисунок. Такой свитшот выглядит в разы дороже своей цены!</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- ========== МЕТАЛЛИЧЕСКИЕ ТАБЛИЧКИ ========== -->
+<section class="section" id="signs">
+    <div class="section-header fade-up">
+        <div class="section-tag">Для интерьера</div>
+        <h2 class="section-title">МЕТАЛЛИЧЕСКИЕ <span class="highlight">ТАБЛИЧКИ</span></h2>
+        <p class="section-sub">Стильный ретро-декор для баров, барбершопов, кафе и дома</p>
+    </div>
+
+    <div class="grid">
+
+        <!-- Табличка 1 — Christmas -->
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="sign1.jpg" alt="Табличка At Christmas All Roads Lead Home">
+            </div>
+            <span class="badge b-sign">Табличка</span>
+            <span class="price">690₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">🎄</div>
+                <div class="f-bar"></div>
+                <div class="f-title">ИСТОРИЯ TIN SIGNS</div>
+                <p class="f-text">Металлические рекламные таблички появились в 1880-х годах в Америке. Их вешали на фасадах магазинов и вдоль дорог. Сегодня винтажные оригиналы стоят тысячи долларов, а стильные репродукции стали главным трендом в оформлении интерьеров!</p>
+            </div>
+        </div>
+
+        <!-- Табличка 2 — Cinema (БОЛЬШАЯ) -->
+        <div class="card big fade-up">
+            <div class="card-img">
+                <img src="sign2.jpg" alt="Табличка Cinema Movie Nights">
+            </div>
+            <span class="badge b-sign">Табличка</span>
+            <span class="price">790₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">🎬</div>
+                <div class="f-bar"></div>
+                <div class="f-title">ИДЕАЛЬНО ДЛЯ БАРА И БАРБЕРШОПА</div>
+                <p class="f-text">Металлические таблички — обязательный элемент декора в стиле «американский бар» или «industrial loft». Одна табличка мгновенно меняет атмосферу помещения! Барбершопы, кофейни и пивные бары по всему миру используют их для создания аутентичной атмосферы 50–60-х годов.</p>
+            </div>
+        </div>
+
+        <!-- Табличка 3 — Paris -->
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="sign3.jpg" alt="Табличка Paris France">
+            </div>
+            <span class="badge b-sign">Табличка</span>
+            <span class="price">890₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">🗼</div>
+                <div class="f-bar"></div>
+                <div class="f-title">СТЕНА-ГАЛЕРЕЯ</div>
+                <p class="f-text">Дизайнеры интерьеров рекомендуют создавать «стену-галерею» из 3–5 табличек разного размера. Смешивайте темы: путешествия, кофе, кино, мотоциклы — это создаёт эклектичный и уютный стиль, который никогда не выходит из моды!</p>
+            </div>
+        </div>
+
+        <!-- Табличка 4 — Coffee -->
+        <div class="card fade-up">
+            <div class="card-img">
+                <img src="sign4.jpg" alt="Табличка Classic Cappuccino Hot Coffee">
+            </div>
+            <span class="badge b-sign">Хит!</span>
+            <span class="price">690₽</span>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            </div>
+            <div class="overlay">
+                <div class="f-icon">☕</div>
+                <div class="f-bar"></div>
+                <div class="f-title">КОФЕ + РЕТРО = УЮТНО</div>
+                <p class="f-text">Кофейные таблички — абсолютный бестселлер! Они идеально вписываются на кухню, в столовую или кофейню. Стиль «кракелюр» (трещинки) специально имитирует состаренную поверхность, создавая эффект настоящего антиквариата из американской закусочной 1950-х!</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ========== ПРЕИМУЩЕСТВА ========== -->
+<section class="section" id="about">
+    <div class="section-header fade-up">
+        <div class="section-tag">Почему мы</div>
+        <h2 class="section-title">НАШИ <span class="highlight">ПРЕИМУЩЕСТВА</span></h2>
+    </div>
+
+    <div class="features">
+        <div class="feat fade-up">
+            <div class="feat-icon">🎨</div>
+            <h3>УНИКАЛЬНЫЕ ДИЗАЙНЫ</h3>
+            <p>Авторские принты, которых нет в масс-маркете. Создаём индивидуальный дизайн по вашему запросу</p>
+        </div>
+        <div class="feat fade-up">
+            <div class="feat-icon">✅</div>
+            <h3>КАЧЕСТВО ПЕЧАТИ</h3>
+            <p>DTF-технология — яркие цвета и стойкость принта более 60 стирок без выгорания и трещин</p>
+        </div>
+        <div class="feat fade-up">
+            <div class="feat-icon">🚀</div>
+            <h3>БЫСТРАЯ ДОСТАВКА</h3>
+            <p>Изготовление 1–3 дня. Доставка по всей России — Почта, СДЭК или курьером до двери</p>
+        </div>
+        <div class="feat fade-up">
+            <div class="feat-icon">💰</div>
+            <h3>ЧЕСТНЫЕ ЦЕНЫ</h3>
+            <p>Работаем без посредников — от производства до вас напрямую. Скидки при заказе от 3 штук!</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== РАЗМЕРЫ И ИНФОРМАЦИЯ ========== -->
+<section class="section">
+    <div class="section-header fade-up">
+        <div class="section-tag">Информация</div>
+        <h2 class="section-title">РАЗМЕРЫ <span class="highlight">И ДЕТАЛИ</span></h2>
+    </div>
+
+    <div class="grid" style="grid-template-columns: repeat(2, 1fr);">
+
+        <!-- Футболки инфо -->
+        <div class="card fade-up" style="padding:30px; cursor:default;">
+            <div style="position:relative; z-index:2;">
+                <div style="font-size:40px; margin-bottom:15px;">👕</div>
+                <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:2px; margin-bottom:20px;">
+                    ФУТБОЛКИ И СВИТШОТЫ
+                </h3>
+                <div style="color:rgba(255,255,255,0.7); font-size:0.9rem; line-height:1.8;">
+                    <p style="margin-bottom:10px;">📏 <strong>Размеры:</strong> XS, S, M, L, XL, XXL, XXXL</p>
+                    <p style="margin-bottom:10px;">🎨 <strong>Цвета основы:</strong> белый, чёрный, серый</p>
+                    <p style="margin-bottom:10px;">🧵 <strong>Материал:</strong> хлопок 95%, эластан 5%</p>
+                    <p style="margin-bottom:10px;">🖨️ <strong>Печать:</strong> DTF (прямая цифровая)</p>
+                    <p style="margin-bottom:10px;">💪 <strong>Стойкость:</strong> 60+ стирок</p>
+                    <p>🎁 <strong>Индивидуальный принт:</strong> от 1 штуки!</p>
+                </div>
+                <div style="margin-top:20px; padding:15px; background:rgba(255,45,120,0.1); border:1px solid rgba(255,45,120,0.2); border-radius:12px;">
+                    <p style="color:var(--pink); font-weight:700; font-size:0.85rem;">
+                        🔥 АКЦИЯ: Закажи 3 футболки — получи скидку 15%!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Таблички инфо -->
+        <div class="card fade-up" style="padding:30px; cursor:default;">
+            <div style="position:relative; z-index:2;">
+                <div style="font-size:40px; margin-bottom:15px;">🪧</div>
+                <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:2px; margin-bottom:20px;">
+                    МЕТАЛЛИЧЕСКИЕ ТАБЛИЧКИ
+                </h3>
+                <div style="color:rgba(255,255,255,0.7); font-size:0.9rem; line-height:1.8;">
+                    <p style="margin-bottom:10px;">📐 <strong>Размеры:</strong> 20×30 см, 30×40 см</p>
+                    <p style="margin-bottom:10px;">🔩 <strong>Материал:</strong> алюминий с покрытием</p>
+                    <p style="margin-bottom:10px;">🖨️ <strong>Печать:</strong> УФ-печать, стойкая к влаге</p>
+                    <p style="margin-bottom:10px;">🎨 <strong>Стиль:</strong> ретро, винтаж, лофт, поп-арт</p>
+                    <p style="margin-bottom:10px;">🔧 <strong>Крепление:</strong> отверстия для подвеса</p>
+                    <p>🏠 <strong>Для кого:</strong> бары, кафе, барбершопы, дом</p>
+                </div>
+                <div style="margin-top:20px; padding:15px; background:rgba(0,229,255,0.1); border:1px solid rgba(0,229,255,0.2); border-radius:12px;">
+                    <p style="color:var(--cyan); font-weight:700; font-size:0.85rem;">
+                        ✨ Можем напечатать ЛЮБОЙ дизайн на металле!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ========== КОНТАКТЫ / CTA ========== -->
+<section class="cta" id="contact">
+    <div class="cta-box fade-up">
+        <h2>ХОТИТЕ ЗАКАЗАТЬ? 🔥</h2>
+        <p>Напишите нам — подберём дизайн, размер и ответим на все вопросы!</p>
+        <div class="cta-links">
+            <a href="https://t.me/ваш_ник" class="cta-link cta-tg">
+                📱 Telegram
+            </a>
+            <a href="https://wa.me/79XXXXXXXXX" class="cta-link cta-wa">
+                💬 WhatsApp
+            </a>
+            <a href="tel:+79XXXXXXXXX" class="cta-link cta-ph">
+                📞 Позвонить
+            </a>
+        </div>
+
+        <!-- Дополнительная информация -->
+        <div style="margin-top:40px; display:flex; gap:30px; justify-content:center; flex-wrap:wrap;">
+            <div style="text-align:center;">
+                <div style="font-size:2rem; margin-bottom:5px;">📍</div>
+                <p style="font-size:0.8rem; color:rgba(255,255,255,0.5);">Доставка по<br>всей России</p>
+            </div>
+            <div style="text-align:center;">
+                <div style="font-size:2rem; margin-bottom:5px;">⏰</div>
+                <p style="font-size:0.8rem; color:rgba(255,255,255,0.5);">Изготовление<br>1–3 дня</p>
+            </div>
+            <div style="text-align:center;">
+                <div style="font-size:2rem; margin-bottom:5px;">💳</div>
+                <p style="font-size:0.8rem; color:rgba(255,255,255,0.5);">Оплата картой<br>или переводом</p>
+            </div>
+            <div style="text-align:center;">
+                <div style="font-size:2rem; margin-bottom:5px;">🎁</div>
+                <p style="font-size:0.8rem; color:rgba(255,255,255,0.5);">Скидки<br>от 3 штук</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <p>© 2024 PRINT SHOP — Футболки с принтами & Металлические таблички для интерьера</p>
+    <p style="margin-top:10px; font-size:0.7rem; color:rgba(255,255,255,0.2);">
+        Наведите на любое изображение, чтобы узнать интересный факт ✨
+    </p>
+</footer>
+
+<!-- ========== СКРИПТЫ ========== -->
+<script>
+    // Навигация при скролле
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    // Анимация появления при скролле
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, index * 80);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Плавный скролл по ссылкам
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Счётчик просмотров (визуальный эффект)
+    let viewed = 0;
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            if (!this.dataset.viewed) {
+                this.dataset.viewed = true;
+                viewed++;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+
